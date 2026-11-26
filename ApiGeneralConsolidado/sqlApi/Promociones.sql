@@ -78,3 +78,11 @@ BEGIN
 END
 
 select * from KLK_SAP_LISTAPRECIO where FechaModificacion > @FechaModificacion;
+
+SELECT [Codigo]
+      ,[CodSucursal]
+      ,[CodCaja]
+      ,[Disponible]
+FROM [KLK_PROMOCION_CAJA]
+WHERE Codigo IN (SELECT Codigo FROM @PromocionAProcesar)
+  AND CodSucursal = @IdSucursal;
